@@ -1,0 +1,6 @@
+{
+  "appId": "com.characterarchive.app",
+  "appName": "Character Archive",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0f0f23" }
+}

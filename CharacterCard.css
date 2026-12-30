@@ -1,0 +1,126 @@
+.cc-overlay { position: fixed; inset: 0; z-index: 120; display: flex; overflow-y: auto; padding: 16px; background: rgba(5,9,16,.92); }
+.cc-shell { margin: auto; width: min(100%, 340px); color: #f6f3eb; }
+.cc-matte { --a: #9aa3a8; --b: #3b4246; --shine: .08; }
+.cc-metal { --a: #e3ebf4; --b: #5a6f88; --shine: .35; }
+.cc-holo { --a: #8ff0ff; --b: #9b5cf0; --shine: .65; }
+.cc-legend { --a: #ffe39a; --b: #b8336f; --shine: .85; }
+.cc-stage { aspect-ratio: 5 / 7; perspective: 1100px; touch-action: none; cursor: grab; user-select: none; }
+.cc-tilt, .cc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.cc-tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .15s ease-out; }
+.cc-card { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.cc-card.is-flipped { transform: rotateY(180deg); }
+.cc-face { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 16px 40px #0009; }
+/* Один узор у рубашки и у кромки лица: кромка намекает на оборот. */
+.cc-pattern { background: repeating-linear-gradient(45deg, transparent 0 9px, #ffffff24 9px 10px), repeating-linear-gradient(-45deg, transparent 0 9px, #ffffff24 9px 10px), linear-gradient(150deg, var(--b), #111722 55%, var(--b)); }
+.cc-front { position: absolute; inset: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border-radius: 13px; text-align: center; background: #141a22; border: 2px solid var(--a); }
+.cc-art { position: relative; flex: 1; min-height: 0; width: 100%; border-radius: 8px; overflow: hidden; background: #222c38; display: flex; align-items: center; justify-content: center; font: 90px Georgia, serif; }
+.cc-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cc-rank { position: absolute; top: 6px; right: 10px; font: bold 34px Georgia, serif; color: var(--a); text-shadow: 0 2px 8px #000, 0 0 3px #000; }
+.cc-front strong { font: bold 21px Georgia, serif; overflow-wrap: anywhere; }
+.cc-front small { font-size: 11px; opacity: .75; }
+.cc-front i { font-style: normal; }
+.cc-metal .cc-front { border-style: ridge; border-width: 4px; }
+.cc-holo .cc-front { box-shadow: 0 0 18px var(--a) inset, 0 0 10px var(--b); }
+.cc-legend .cc-front { border: 6px double var(--a); box-shadow: 0 0 24px var(--a) inset, 0 0 16px var(--b); }
+.cc-foil { position: absolute; inset: 0; pointer-events: none; opacity: var(--shine); mix-blend-mode: color-dodge; background: radial-gradient(circle at var(--mx) var(--my), #ffffff80, transparent 40%); }
+.cc-metal .cc-foil { background: linear-gradient(115deg, transparent 30%, #ffffffa0 48%, transparent 66%) var(--mx) var(--my) / 220% 220%; }
+.cc-holo .cc-foil, .cc-legend .cc-foil { background: radial-gradient(circle at var(--mx) var(--my), #ffffff90, transparent 35%), linear-gradient(115deg, transparent 15%, #ff5fd2aa 30%, #ffe56baa 42%, #5ff5c8aa 54%, #5fa8ffaa 66%, transparent 82%) var(--mx) var(--my) / 220% 220%; }
+.cc-legend .cc-foil { background: repeating-conic-gradient(from 0deg at var(--mx) var(--my), #ffd86b66 0 6deg, transparent 6deg 18deg), linear-gradient(115deg, transparent 15%, #ff5fd2aa 32%, #ffe56bcc 48%, #5ff5ffaa 64%, transparent 82%) var(--mx) var(--my) / 200% 200%; }
+.cc-back { transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; }
+.cc-emblem { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; font-size: 44px; color: var(--a); background: #111722; border: 4px double var(--a); box-shadow: 0 0 24px var(--b); }
+.cc-back textarea { position: relative; z-index: 2; width: 82%; height: 82%; resize: none; padding: 14px; border-radius: 12px; border: 1px solid var(--a); background: #0f141ce8; color: #f6f3eb; font: 16px/1.6 Georgia, serif; user-select: text; }
+.cc-controls { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; }
+.cc-controls button, .cc-controls label { padding: 9px 12px; border-radius: 10px; border: 1px solid #ffffff33; background: #ffffff14; }
+.cc-controls select { margin-left: 6px; background: #1b2430; color: #f6f3eb; }
+@media (prefers-reduced-motion: reduce) { .cc-card, .cc-tilt { transition: none; } }
+
+/* Каждый ранг богаче предыдущего. */
+.cc-extra, .cc-extra span { position: absolute; pointer-events: none; }
+.cc-extra { inset: 0; }
+
+/* F: грязная, потёртая, с надорванным уголком */
+.cc-r-F { --a: #a89a80; --b: #4a4033; --shine: 0; }
+.cc-r-F .cc-face:not(.cc-back) { clip-path: polygon(0 0, 74% 0, 77% 4%, 82% 3%, 83% 8%, 89% 9%, 90% 13%, 96% 13%, 100% 17%, 100% 100%, 0 100%); }
+.cc-r-F .cc-back { clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%, 0 17%, 4% 13%, 10% 13%, 11% 9%, 17% 8%, 18% 3%, 23% 4%); }
+.cc-r-F .cc-front { border-color: #7d7058; background: #29251f; }
+.cc-r-F .cc-art img { filter: sepia(.45) saturate(.6) contrast(.9); }
+.cc-r-F .cc-rank { right: auto; left: 10px; }
+.cc-r-F .cc-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 80%, #3b2a12b0, transparent 28%), radial-gradient(ellipse at 85% 45%, #2a1d0a90, transparent 18%), radial-gradient(circle at 40% 25%, #5a44208c, transparent 9%), radial-gradient(circle at 70% 90%, #1c1308aa, transparent 14%), linear-gradient(103deg, transparent 49.6%, #d8cdb055 50%, transparent 50.4%); }
+
+/* D: крафтовая бумага, пунктир и полоски скотча */
+.cc-r-D { --a: #e0bd86; --b: #7a5632; --shine: 0; }
+.cc-r-D .cc-front { border: 3px dashed #6e4c2c; background: #c9a878; color: #35230f; }
+.cc-r-D .cc-art { border: 6px solid #f1e6cc; }
+.cc-r-D .cc-rank { color: #f6e7c4; }
+.cc-r-D .cc-extra span:nth-child(-n+2) { width: 70px; height: 20px; top: 4px; left: -18px; transform: rotate(-35deg); background: #f3e3b0b8; }
+.cc-r-D .cc-extra span:nth-child(2) { top: auto; left: auto; bottom: 4px; right: -18px; }
+
+/* C: медная рамка с заклёпками и мягким бликом */
+.cc-r-C { --a: #f0a878; --b: #874a30; --shine: .2; }
+.cc-r-C .cc-front { border: 5px solid; border-image: linear-gradient(135deg, #ffc9a0, #7a3f27, #e89a6c, #6b3521) 1; border-radius: 0; }
+.cc-r-C .cc-extra span { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe0c4, #7a3f27 70%); top: 3px; left: 3px; }
+.cc-r-C .cc-extra span:nth-child(2n) { left: auto; right: 3px; }
+.cc-r-C .cc-extra span:nth-child(n+3) { top: auto; bottom: 3px; }
+
+/* A: золото, гравированные уголки, самоцветы */
+.cc-r-A { --a: #ffe08a; --b: #9a6a14; --shine: .55; }
+.cc-r-A .cc-front { border: 5px double #ffe08a; background: radial-gradient(circle at 50% 100%, #4a3508, #15120c 60%); box-shadow: inset 0 0 0 2px #9a6a14, inset 0 0 22px #ffcf4d80; }
+.cc-r-A .cc-front strong { color: #ffe8a8; }
+.cc-r-A .cc-extra span { width: 34px; height: 34px; border: 3px solid #ffe08a; top: 5px; left: 5px; border-width: 3px 0 0 3px; border-radius: 10px 0 0; }
+.cc-r-A .cc-extra span:nth-child(2) { left: auto; right: 5px; border-width: 3px 3px 0 0; border-radius: 0 10px 0 0; }
+.cc-r-A .cc-extra span:nth-child(n+3) { width: 14px; height: 14px; top: auto; bottom: 5px; left: 12px; border: 2px solid #fff0c0; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #ff9a9a, #a3122f); box-shadow: 0 0 10px #ff5a6e; }
+.cc-r-A .cc-extra span:nth-child(4) { left: auto; right: 12px; }
+
+/* SSS: аура, переливающаяся рамка, искры и корона */
+.cc-r-SSS { --a: #fff3b0; --b: #d0268a; --shine: .9; }
+.cc-aura { position: absolute; inset: -18px; border-radius: 34px; transform: translateZ(-40px); background: conic-gradient(#ffe56b, #ff4fc4, #8b6bff, #4ff0ff, #6bffa8, #ffe56b); filter: blur(18px); animation: cc-hue 4s linear infinite; }
+.cc-r-SSS .cc-face { box-shadow: 0 0 0 3px #fff3b0, 0 0 34px #ff6ad5; }
+.cc-r-SSS .cc-front { border: 7px solid; border-image: conic-gradient(#fff3b0, #ff4fc4, #8b6bff, #4ff0ff, #fff3b0, #ffb347, #fff3b0) 1; border-radius: 0; background: radial-gradient(1.5px 1.5px at 20% 80%, #fff, transparent), radial-gradient(1.5px 1.5px at 75% 92%, #fff, transparent), radial-gradient(ellipse at 50% 100%, #5b1a78, #100a24 65%); animation: cc-hue 6s linear infinite; }
+.cc-r-SSS .cc-art img { animation: cc-unhue 6s linear infinite; }
+.cc-r-SSS .cc-front strong { font-size: 23px; color: #fff3b0; text-shadow: 0 0 10px #ffb347, 0 0 20px #ff4fc4; }
+.cc-r-SSS .cc-rank { font-size: 42px; }
+.cc-r-SSS .cc-rank::before { content: "♛"; display: block; font-size: 26px; line-height: .8; }
+.cc-r-SSS .cc-extra span { width: 22px; height: 22px; top: 12%; left: 7%; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: cc-twinkle 1.8s ease-in-out infinite; }
+.cc-r-SSS .cc-extra span:nth-child(2) { top: 40%; left: 86%; animation-delay: .5s; }
+.cc-r-SSS .cc-extra span:nth-child(3) { top: 68%; left: 12%; animation-delay: 1s; }
+.cc-r-SSS .cc-extra span:nth-child(4) { top: 86%; left: 82%; animation-delay: 1.4s; }
+.cc-r-SSS .cc-emblem { width: 130px; height: 130px; font-size: 68px; box-shadow: 0 0 0 10px #ff4fc455, 0 0 0 22px #4ff0ff33, 0 0 60px #fff3b0; animation: cc-hue 5s linear infinite; }
+@keyframes cc-hue { to { filter: hue-rotate(360deg); } }
+@keyframes cc-unhue { to { filter: hue-rotate(-360deg); } }
+.cc-aura { animation-name: cc-aura; }
+@keyframes cc-aura { from { filter: blur(18px) hue-rotate(0); } to { filter: blur(18px) hue-rotate(360deg); } }
+@keyframes cc-twinkle { 0%, 100% { opacity: .1; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .cc-shell * { animation: none !important; } }
+
+/* A: золотая ламинация с перламутровой радугой; всё движется вместе с наклоном. */
+.cc-r-A .cc-pattern { background:
+  repeating-linear-gradient(45deg, transparent 0 9px, #fff3c04d 9px 10px),
+  repeating-linear-gradient(-45deg, transparent 0 9px, #fff3c04d 9px 10px),
+  linear-gradient(115deg, #6b4508 0%, #d9a425 22%, #fff1a8 36%, #b57d12 50%, #ffe27a 68%, #7a5009 100%) var(--mx) var(--my) / 260% 260%; }
+.cc-r-A .cc-foil { opacity: .75; mix-blend-mode: soft-light;
+  background:
+  radial-gradient(circle at var(--mx) var(--my), #fffbe0 0%, #ffd76acc 18%, transparent 46%),
+  linear-gradient(120deg, transparent 18%, #ff9ad5 30%, #ffe27a 40%, #9dffd8 50%, #9fc4ff 60%, #e2a8ff 70%, transparent 82%) var(--mx) var(--my) / 230% 230%; }
+/* Второй слой даёт яркую золотую полосу, которая пробегает по карточке. */
+.cc-r-A .cc-face::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: .55;
+  background: linear-gradient(105deg, transparent 38%, #ffcf4d80 45%, #fff6c8 50%, #ffcf4d80 55%, transparent 62%) var(--mx) var(--my) / 250% 250%; }
+.cc-r-A .cc-front { border: 6px solid transparent;
+  background:
+  radial-gradient(circle at 50% 100%, #4a3508, #15120c 60%) padding-box,
+  linear-gradient(125deg, #8a5a0a, #fff4b0 20%, #d69b1c 35%, #fffbe0 52%, #b97f10 68%, #ffe680 85%, #8a5a0a) var(--mx) var(--my) / 250% 250% border-box;
+  box-shadow: inset 0 0 0 1px #fff0b0, inset 0 0 22px #ffcf4d80, 0 0 14px #ffc83d99; }
+.cc-r-A .cc-face { box-shadow: 0 16px 40px #0009, 0 0 22px #e8ad2c80; }
+
+/* C: тёплый ламинированный медный отблеск вместо белёсого пятна. */
+.cc-r-C .cc-pattern { background:
+  repeating-linear-gradient(45deg, transparent 0 9px, #ffc19a33 9px 10px),
+  repeating-linear-gradient(-45deg, transparent 0 9px, #ffc19a33 9px 10px),
+  linear-gradient(120deg, #3f1d12 0%, #9c4f2d 25%, #f0a06c 40%, #c96f42 55%, #5a2a1a 75%, #a85a35 100%) var(--mx) var(--my) / 240% 240%, #5a2a1a; }
+.cc-r-C .cc-foil { opacity: .5; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 32%, #a84a22 42%, #ff9d63 50%, #c0582c 57%, transparent 68%) var(--mx) var(--my) / 240% 240%; }
+
+.cc-ornament { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--a); filter: drop-shadow(0 0 3px var(--b)) drop-shadow(0 1px 1px #000); }
+.cc-r-SSS .cc-ornament { filter: drop-shadow(0 0 6px #ff4fc4); animation: cc-hue 7s linear infinite; }
+.cc-orbit { transform-origin: 125px 175px; animation: cc-spin 18s linear infinite; }
+@keyframes cc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cc-shell .cc-orbit { animation: none; } }

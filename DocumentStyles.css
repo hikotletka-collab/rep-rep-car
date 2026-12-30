@@ -1,0 +1,201 @@
+/* ===== Декор: штампы, печати, штрихкод и прочие детали (вымышленные) ===== */
+.archive-doc-decor-layer { position: absolute; inset: 0; z-index: 4; overflow: hidden; border-radius: inherit; pointer-events: none; color: var(--doc-decor-color, #a33f38); }
+.archive-doc-decor-layer > span { position: absolute; }
+.archive-doc-stamp { padding: 4px 11px; border: 3px double currentColor; border-radius: 4px; font: 900 17px/1.1 Georgia, serif; letter-spacing: .14em; opacity: .78; mix-blend-mode: multiply; white-space: nowrap; }
+.archive-doc-stamp-secret { top: 15%; right: 7%; transform: rotate(8deg); }
+.archive-doc-stamp-archive { top: 44%; left: 6%; transform: rotate(-11deg); }
+.archive-doc-stamp-approved { bottom: 17%; right: 9%; transform: rotate(-6deg); }
+.archive-doc-stamp-copy { top: 9%; left: 8%; transform: rotate(-4deg); }
+.archive-doc-stamp-urgent { bottom: 29%; left: 7%; transform: rotate(5deg); }
+.archive-doc-ornament { left: 0; right: 0; bottom: 5%; text-align: center; font-size: 15px; letter-spacing: .3em; opacity: .55; }
+.archive-doc-decor-rule { left: 8%; right: 8%; bottom: 13%; height: 0; border-top: 3px double currentColor; opacity: .5; }
+.archive-doc-watermark { inset: 0; display: grid; place-items: center; font-size: 280px; line-height: 1; opacity: .06; }
+.archive-doc-seal { right: 9%; bottom: 9%; width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; border: 3px double currentColor; box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px currentColor; opacity: .72; transform: rotate(-12deg); mix-blend-mode: multiply; }
+.archive-doc-seal i { font-style: normal; font-size: 28px; }
+.archive-doc-barcode { left: 7%; bottom: 5%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; color: #1b1b1b; font: 700 8px/1 'Courier New', monospace; letter-spacing: .2em; }
+.archive-doc-barcode b { display: block; width: 120px; height: 26px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 12px, #111 12px 13px, transparent 13px 16px); }
+.archive-doc-serial { top: 3.5%; right: 6%; color: #1b1b1b; opacity: .65; font: 700 11px 'Courier New', monospace; letter-spacing: .12em; }
+.archive-doc-redact { height: 13px; background: #101010; border-radius: 1px; }
+.archive-doc-redact-a { top: 46%; left: 9%; width: 52%; }
+.archive-doc-redact-b { top: 51%; left: 9%; width: 34%; }
+.archive-doc-fold-h { left: 0; right: 0; top: 33%; height: 2px; background: linear-gradient(90deg, transparent, #0003 20%, #fff5 50%, #0003 80%, transparent); box-shadow: 0 1px 6px #0002; }
+.archive-doc-fold-v { top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(180deg, transparent, #0003 20%, #fff5 50%, #0003 80%, transparent); }
+.archive-doc-punch { left: 14px; width: 15px; height: 15px; border-radius: 50%; background: #1a1d24; box-shadow: inset 0 2px 3px #000a, 0 0 0 2px #fff4; }
+.archive-doc-punch-a { top: 24%; }
+.archive-doc-punch-b { bottom: 24%; }
+.archive-doc-tear { left: 0; right: 0; bottom: 0; padding: 7px 14px; border-top: 2px dashed currentColor; background: #ffffff55; color: #3a3a3a; font: 700 9px 'Courier New', monospace; letter-spacing: .2em; }
+
+/* ===== Редактор: выбор декора, цвета, шаблоны ===== */
+.archive-doc-editor-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 7px; font-size: 12px; }
+.archive-doc-editor-subhead span { opacity: .6; font-size: 11px; }
+.archive-doc-decoration-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.archive-doc-decoration-picks button { padding: 6px 10px; border-radius: 9px; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 12px; opacity: .75; }
+.archive-doc-decoration-picks button.is-selected { opacity: 1; background: color-mix(in srgb, currentColor 22%, transparent); outline: 2px solid currentColor; }
+.archive-doc-color-picks { display: flex; gap: 8px; margin: 4px 0 10px; }
+.archive-doc-color-picks button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; }
+.archive-doc-color-picks button.is-selected { border-color: currentColor; outline: 2px solid #fff8; }
+.archive-doc-appearance-hint { margin: 4px 0 8px; font-size: 11px; opacity: .6; }
+.archive-doc-saved-templates, .archive-doc-template-grid-saved { display: grid; gap: 8px; }
+.archive-doc-saved-template { display: flex; align-items: center; gap: 6px; }
+.archive-doc-saved-template-open { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--doc-border, #8884); background: var(--doc-inset, transparent); color: inherit; text-align: left; }
+.archive-doc-saved-template-delete, .archive-doc-save-template-button { padding: 8px 11px; border-radius: 10px; border: 1px solid var(--doc-border, #8884); background: transparent; color: inherit; font-size: 12px; }
+.archive-doc-template-name-form { display: flex; gap: 8px; margin: 8px 0; }
+.archive-doc-template-name-form input { flex: 1; min-width: 0; }
+.archive-doc-id-main { min-width: 0; }
+
+/* ===== Общие переменные оформления ===== */
+.archive-document-sheet { background: var(--d-paper, #f7f2e7); color: var(--d-ink, #252a2b); border-color: var(--d-line, #d5c9ad); font-family: var(--d-font, Georgia, 'Times New Roman', serif); }
+.archive-document-sheet h2 { font-family: var(--d-head, var(--d-font, Georgia, serif)); color: var(--d-title, var(--d-ink, #252a2b)); }
+.archive-document-sheet .archive-doc-kicker, .archive-document-sheet .archive-doc-pair span, .archive-document-sheet .archive-doc-field span { color: var(--d-muted, #7e765f); }
+.archive-document-sheet .archive-doc-id-top, .archive-document-sheet .archive-doc-custom-head { color: var(--d-muted, #6f654e); border-color: var(--d-line, #a79877); }
+.archive-document-sheet .archive-doc-pair, .archive-document-sheet .archive-doc-field { border-color: var(--d-soft, #ddd4c2); }
+.archive-document-sheet .archive-doc-id-footer { color: var(--d-muted, #82785f); border-color: var(--d-line, #c8bda5); }
+
+/* ===== УДОСТОВЕРЕНИЯ: каждое устроено по-своему ===== */
+/* Партийный билет: красная книжечка с золотом */
+.archive-document-identity.archive-document-style-party-card { --d-paper: #8e1b1e; --d-ink: #f4dc9c; --d-muted: #e2c27a; --d-line: #d9b45f; --d-soft: #d9b45f55; --d-font: 'Palatino Linotype', Georgia, serif; --d-title: #f7dd8f; background: radial-gradient(circle at 30% 20%, #ab2a2c, #6f1114 75%); border: 3px solid #d9b45f; box-shadow: inset 0 0 0 6px #8e1b1e, inset 0 0 0 7px #d9b45f99, 0 14px 36px #0006; }
+.archive-document-identity.archive-document-style-party-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 22px; background: repeating-linear-gradient(180deg, #0004 0 2px, transparent 2px 9px), linear-gradient(90deg, #0006, transparent); }
+.archive-document-identity.archive-document-style-party-card .archive-doc-id-layout { margin-left: 14px; }
+.archive-document-identity.archive-document-style-party-card .archive-doc-id-top { margin-left: 14px; letter-spacing: .3em; }
+.archive-document-identity.archive-document-style-party-card .archive-doc-id-photo { border: 2px solid #d9b45f; border-radius: 2px; background: #f1e7c8; color: #8e1b1e; filter: sepia(.35); }
+.archive-document-identity.archive-document-style-party-card h2 { text-align: center; letter-spacing: .22em; font-size: 20px; text-transform: uppercase; }
+.archive-document-identity.archive-document-style-party-card .archive-doc-id-name { font-style: italic; }
+/* Лицензия на оружие: тёмный металл и жёлтая полоса */
+.archive-document-identity.archive-document-style-weapon-license { --d-paper: #20262b; --d-ink: #e9eef0; --d-muted: #9fb0b8; --d-line: #f2c200; --d-soft: #ffffff22; --d-font: 'Courier New', monospace; --d-title: #f2c200; background: repeating-linear-gradient(135deg, #252c32 0 8px, #20262b 8px 16px); border-radius: 8px; }
+.archive-document-identity.archive-document-style-weapon-license::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(135deg, #f2c200 0 12px, #111 12px 24px); }
+.archive-document-identity.archive-document-style-weapon-license .archive-doc-id-top { margin-top: 10px; }
+.archive-document-identity.archive-document-style-weapon-license .archive-doc-id-photo { border: 2px solid #f2c200; border-radius: 0; filter: grayscale(.8) contrast(1.1); background: #333c43; }
+.archive-document-identity.archive-document-style-weapon-license .archive-doc-id-name { color: #f2c200; text-transform: uppercase; letter-spacing: .06em; }
+/* Офисный пропуск: белая карточка, цветная шапка, отверстие для шнурка */
+.archive-document-identity.archive-document-style-office-pass { --d-paper: #ffffff; --d-ink: #1f2933; --d-muted: #6b7a88; --d-line: #2b6cb0; --d-soft: #e1e7ed; --d-font: 'Trebuchet MS', Arial, sans-serif; --d-title: #2b6cb0; border-radius: 16px; border: 1px solid #cfd8e0; padding-top: 34px; }
+.archive-document-identity.archive-document-style-office-pass::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: linear-gradient(90deg, #2b6cb0, #4c9be8); }
+.archive-document-identity.archive-document-style-office-pass::after { content: ''; position: absolute; top: 7px; left: calc(50% - 22px); width: 44px; height: 10px; border-radius: 6px; background: #fff; box-shadow: inset 0 1px 3px #0006; }
+.archive-document-identity.archive-document-style-office-pass .archive-doc-id-photo { border: 0; border-radius: 12px; box-shadow: 0 0 0 3px #2b6cb0; }
+.archive-document-identity.archive-document-style-office-pass h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.archive-document-identity.archive-document-style-office-pass .archive-doc-id-name { font-size: 20px; }
+/* Карточка героя / злодея: комикс */
+.archive-document-identity.archive-document-style-hero-card { --d-paper: #ffd93b; --d-ink: #151515; --d-muted: #333; --d-line: #151515; --d-soft: #15151555; --d-font: 'Trebuchet MS', Arial, sans-serif; --d-head: Impact, 'Arial Black', sans-serif; background: radial-gradient(#e8b800 18%, transparent 20%) 0 0 / 10px 10px, #ffd93b; border: 5px solid #151515; border-radius: 6px; box-shadow: 6px 6px 0 #151515; }
+.archive-document-identity.archive-document-style-hero-card h2 { transform: skew(-8deg) rotate(-2deg); display: inline-block; padding: 2px 10px; background: #e5262d; color: #fff; font-size: 22px; text-transform: uppercase; letter-spacing: .04em; box-shadow: 3px 3px 0 #151515; }
+.archive-document-identity.archive-document-style-hero-card .archive-doc-id-photo { border: 4px solid #151515; border-radius: 0; transform: rotate(-2deg); box-shadow: 4px 4px 0 #151515; }
+.archive-document-identity.archive-document-style-hero-card .archive-doc-id-name { font: 900 24px Impact, 'Arial Black', sans-serif; text-transform: uppercase; }
+/* Служебная ксива: тёмно-синяя, золотой герб и штрихкод */
+.archive-document-identity.archive-document-style-agency-id { --d-paper: #0f1d33; --d-ink: #e8edf5; --d-muted: #93a3bd; --d-line: #c9a64a; --d-soft: #ffffff24; --d-font: 'Courier New', monospace; --d-title: #c9a64a; background: linear-gradient(160deg, #15294a, #0b1424); border: 2px solid #c9a64a; border-radius: 10px; }
+.archive-document-identity.archive-document-style-agency-id::before { content: '✪'; position: absolute; right: 24px; top: 48px; font-size: 54px; line-height: 1; color: #c9a64a; opacity: .25; }
+.archive-document-identity.archive-document-style-agency-id::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: 30px; height: 18px; opacity: .8; background: repeating-linear-gradient(90deg, #e8edf5 0 2px, transparent 2px 4px, #e8edf5 4px 5px, transparent 5px 8px, #e8edf5 8px 11px, transparent 11px 12px); }
+.archive-document-identity.archive-document-style-agency-id .archive-doc-id-photo { border: 2px solid #c9a64a; filter: grayscale(1) contrast(1.15); }
+.archive-document-identity.archive-document-style-agency-id h2 { font-size: 17px; letter-spacing: .25em; text-transform: uppercase; }
+/* Государственное: гильоше и двойная рамка */
+.archive-document-identity.archive-document-style-bureaucratic { --d-paper: #e8f0e4; --d-ink: #20352a; --d-muted: #4f6f5c; --d-line: #4f7a60; --d-soft: #4f7a6040; background: repeating-radial-gradient(circle at 50% 120%, #4f7a6014 0 3px, transparent 3px 7px), #e8f0e4; border: 2px solid #4f7a60; box-shadow: inset 0 0 0 5px #e8f0e4, inset 0 0 0 6px #4f7a60; }
+.archive-document-identity.archive-document-style-bureaucratic h2 { text-align: center; letter-spacing: .12em; text-transform: uppercase; font-size: 18px; }
+/* Технический пропуск: неон и срезанные углы */
+.archive-document-identity.archive-document-style-cyber { --d-paper: #08131c; --d-ink: #d9fbff; --d-muted: #5fc7d6; --d-line: #19d3e6; --d-soft: #19d3e633; --d-font: 'Courier New', monospace; --d-title: #19d3e6; background: linear-gradient(135deg, #0a1a26, #08131c 60%, #170f2c); border: 1px solid #19d3e6; border-radius: 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); box-shadow: inset 0 0 24px #19d3e622; }
+.archive-document-identity.archive-document-style-cyber .archive-doc-id-photo { border: 1px solid #19d3e6; border-radius: 0; filter: saturate(.6) hue-rotate(150deg); box-shadow: 0 0 12px #19d3e655; }
+.archive-document-identity.archive-document-style-cyber h2 { letter-spacing: .3em; text-transform: uppercase; font-size: 16px; text-shadow: 0 0 8px #19d3e6; }
+
+/* ===== ЛИЧНЫЕ ДЕЛА ===== */
+.archive-document-case-file.archive-document-style-archive { --d-paper: #f1ead8; --d-line: #b9ab86; }
+.archive-document-case-file.archive-document-style-archive::before { content: ''; position: absolute; top: -1px; left: 38px; width: 120px; height: 22px; border-radius: 0 0 8px 8px; background: #d7c79d; box-shadow: 0 2px 4px #0002; }
+.archive-document-case-file.archive-document-style-classified { --d-paper: #ecebe6; --d-font: 'Courier New', monospace; --d-head: 'Courier New', monospace; --d-ink: #1b1b1b; --d-muted: #4b4b4b; --d-line: #1b1b1b; background-image: repeating-linear-gradient(0deg, transparent 0 27px, #0000000d 27px 28px); }
+.archive-document-case-file.archive-document-style-classified .archive-doc-file-stamp { border-color: #b3261e; color: #b3261e; font-family: 'Courier New', monospace; }
+.archive-document-case-file.archive-document-style-classified .archive-doc-file-rule { background: #b3261e; height: 8px; }
+.archive-document-case-file.archive-document-style-classified .archive-doc-field:nth-child(even) strong { background: #111; color: #111; border-radius: 2px; user-select: none; }
+.archive-document-case-file.archive-document-style-classified .archive-doc-file-footer::before { content: 'ТОЛЬКО ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ'; display: block; margin-bottom: 4px; color: #b3261e; font-weight: 900; }
+.archive-document-case-file.archive-document-style-bureaucratic { --d-paper: #e9eef1; --d-font: Arial, Helvetica, sans-serif; --d-head: Arial, Helvetica, sans-serif; --d-line: #5a7283; --d-muted: #4e6272; border-top: 12px solid #3d5a73; }
+.archive-document-case-file.archive-document-style-bureaucratic h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 24px; }
+.archive-document-case-file.archive-document-style-bureaucratic .archive-doc-file-rule { background: #3d5a73; height: 2px; }
+.archive-document-case-file.archive-document-style-victorian { --d-paper: #efe0be; --d-ink: #3b2a17; --d-muted: #7a5a33; --d-line: #8a6a3e; --d-head: 'Palatino Linotype', Georgia, serif; background: radial-gradient(ellipse at center, #f4e8c9, #e3cf9f); border: 2px solid #8a6a3e; box-shadow: inset 0 0 0 8px #efe0be, inset 0 0 0 10px #8a6a3e, inset 0 0 60px #8a5a1f55, 0 14px 36px #0004; }
+.archive-document-case-file.archive-document-style-victorian h2 { text-align: center; font-style: italic; font-size: 34px; }
+.archive-document-case-file.archive-document-style-victorian .archive-doc-file-rule { background: transparent; border-top: 3px double #8a6a3e; height: 0; }
+
+/* ===== ГАЗЕТЫ ===== */
+.archive-document-newspaper.archive-document-style-broadsheet { --d-paper: #ece4cf; background: linear-gradient(90deg, #00000012, transparent 6%, transparent 94%, #00000012), #ece4cf; }
+.archive-document-newspaper.archive-document-style-tabloid { --d-paper: #fdf8ea; --d-head: Impact, 'Arial Black', sans-serif; }
+.archive-document-newspaper.archive-document-style-tabloid .archive-news-masthead { background: #d4151c; color: #fff; padding: 8px; border-bottom: 0; font-family: Impact, 'Arial Black', sans-serif; letter-spacing: .08em; transform: rotate(-1deg); }
+.archive-document-newspaper.archive-document-style-tabloid h2 { text-transform: uppercase; font-size: 44px; text-align: left; letter-spacing: -.01em; }
+.archive-document-newspaper.archive-document-style-tabloid .archive-news-image { border: 4px solid #111; transform: rotate(1deg); }
+.archive-document-newspaper.archive-document-style-modern { --d-paper: #ffffff; --d-font: 'Trebuchet MS', Arial, sans-serif; --d-head: 'Trebuchet MS', Arial, sans-serif; border: 0; }
+.archive-document-newspaper.archive-document-style-modern .archive-news-masthead { border-bottom: 4px solid #111; font-size: 22px; text-align: left; letter-spacing: .02em; }
+.archive-document-newspaper.archive-document-style-modern h2 { text-align: left; font-size: 34px; }
+.archive-document-newspaper.archive-document-style-modern .archive-news-body { column-count: 1; font-size: 14px; }
+
+/* ===== ПИСЬМА ===== */
+.archive-document-letter .archive-letter-head, .archive-document-letter .archive-letter-footer, .archive-document-letter .archive-letter-signature { display: flex; justify-content: space-between; gap: 10px; }
+.archive-document-letter .archive-letter-body { margin: 22px 0; line-height: 1.8; white-space: pre-wrap; }
+.archive-document-letter .archive-letter-address { display: grid; gap: 4px; margin: 14px 0; font-size: 12px; }
+.archive-document-letter .archive-letter-address span { margin-right: 8px; opacity: .6; }
+.archive-document-letter.archive-document-style-personal { --d-paper: #fff9ef; --d-font: 'Segoe Script', 'Bradley Hand', cursive; --d-head: 'Segoe Script', 'Bradley Hand', cursive; background-image: repeating-linear-gradient(0deg, transparent 0 31px, #4a78b01f 31px 32px); border-left: 3px solid #e49a9a; }
+.archive-document-letter.archive-document-style-personal .archive-letter-body { line-height: 32px; }
+.archive-document-letter.archive-document-style-formal { --d-paper: #fff; --d-font: Georgia, serif; border-top: 14px solid #274b73; padding-top: 30px; }
+.archive-document-letter.archive-document-style-formal .archive-letter-head { padding-bottom: 12px; border-bottom: 1px solid #274b73; color: #274b73; font-weight: 700; }
+.archive-document-letter.archive-document-style-antique { --d-paper: #efdcb3; --d-ink: #3a2714; --d-muted: #7b5a31; --d-font: 'Palatino Linotype', Georgia, serif; background: radial-gradient(ellipse at 50% 40%, #f2e2bd, #dcc08a); box-shadow: inset 0 0 50px #8a5a1f66, 0 12px 30px #0004; }
+.archive-document-letter.archive-document-style-antique::after { content: ''; position: absolute; right: 36px; bottom: 56px; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c0392b, #7a1712 70%); box-shadow: 0 3px 6px #0006, inset 0 0 0 4px #9a251c; }
+.archive-document-letter.archive-document-style-telegram { --d-paper: #f3efe0; --d-font: 'Courier New', monospace; --d-head: 'Courier New', monospace; --d-line: #222; min-height: 0; border: 3px solid #222; }
+.archive-document-letter.archive-document-style-telegram h2 { font-size: 18px; text-transform: uppercase; letter-spacing: .3em; text-align: center; border-bottom: 2px dashed #222; padding-bottom: 8px; }
+.archive-document-letter.archive-document-style-telegram .archive-letter-body { text-transform: uppercase; letter-spacing: .06em; }
+.archive-document-letter.archive-document-style-telegram .archive-letter-body::after { content: ' СТОП'; }
+
+/* ===== МЕДИЦИНА ===== */
+.archive-document-medical .archive-medical-head { display: flex; justify-content: space-between; gap: 10px; font: 700 9px system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; opacity: .8; }
+.archive-document-medical .archive-medical-patient { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
+.archive-document-medical .archive-medical-photo { display: grid; width: 74px; height: 88px; flex: none; place-items: center; overflow: hidden; background: #0001; border: 2px solid var(--d-line, #999); font-size: 30px; }
+.archive-document-medical .archive-medical-photo img { width: 100%; height: 100%; object-fit: cover; }
+.archive-document-medical .archive-medical-patient > div:last-child { display: flex; flex-direction: column; gap: 4px; }
+.archive-document-medical .archive-medical-notes { margin-top: 18px; padding: 12px; border: 1px solid var(--d-line, #999); line-height: 1.7; white-space: pre-wrap; }
+.archive-document-medical .archive-medical-notes p { margin: 6px 0 0; }
+.archive-document-medical.archive-document-style-clinical { --d-paper: #fbfdff; --d-ink: #1c2b36; --d-muted: #5d7b8f; --d-line: #38a3c7; --d-font: 'Trebuchet MS', Arial, sans-serif; border-left: 12px solid #38a3c7; border-radius: 10px; }
+.archive-document-medical.archive-document-style-clinical h2 { color: #1c7fa3; }
+.archive-document-medical.archive-document-style-vintage { --d-paper: #ecdcb6; --d-ink: #33261a; --d-font: 'Courier New', monospace; --d-head: 'Courier New', monospace; --d-line: #7b6648; background-image: repeating-linear-gradient(0deg, transparent 0 25px, #7b66481f 25px 26px); }
+.archive-document-medical.archive-document-style-vintage .archive-doc-field { border-bottom: 1px dotted #7b6648; }
+.archive-document-medical.archive-document-style-military { --d-paper: #d7d9c4; --d-ink: #222a1c; --d-muted: #55603f; --d-line: #55603f; --d-font: 'Courier New', monospace; --d-head: 'Courier New', monospace; border: 3px solid #55603f; }
+.archive-document-medical.archive-document-style-military h2 { text-transform: uppercase; letter-spacing: .15em; border-bottom: 4px solid #55603f; padding-bottom: 6px; }
+.archive-document-medical.archive-document-style-cyber { --d-paper: #0b161d; --d-ink: #dffcff; --d-muted: #5ec9d6; --d-line: #2fe0b8; --d-font: 'Courier New', monospace; --d-title: #2fe0b8; border: 1px solid #2fe0b8; border-radius: 0; }
+.archive-document-medical.archive-document-style-cyber .archive-medical-notes { background: #2fe0b811; }
+
+/* ===== РОЗЫСКНЫЕ ЛИСТЫ ===== */
+.archive-document-wanted .archive-wanted-top, .archive-document-wanted .archive-wanted-footer { display: flex; justify-content: space-between; gap: 10px; font: 700 9px system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.archive-document-wanted h2 { text-align: center; text-transform: uppercase; }
+.archive-document-wanted .archive-wanted-person { display: flex; gap: 16px; margin: 14px 0; align-items: flex-start; }
+.archive-document-wanted .archive-wanted-photo { display: grid; width: 42%; aspect-ratio: 4 / 5; flex: none; place-items: center; overflow: hidden; border: 4px solid currentColor; font-size: 60px; }
+.archive-document-wanted .archive-wanted-photo img { width: 100%; height: 100%; object-fit: cover; }
+.archive-document-wanted .archive-wanted-details { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; }
+.archive-document-wanted .archive-wanted-details strong:first-child { font-size: 20px; }
+.archive-document-wanted .archive-wanted-kicker { text-align: center; font: 700 10px system-ui, sans-serif; letter-spacing: .25em; }
+.archive-document-wanted .archive-wanted-body { margin: 16px 0; line-height: 1.7; white-space: pre-wrap; }
+.archive-document-wanted .archive-wanted-reward { margin: 18px 0; padding: 8px; text-align: center; font-weight: 900; font-size: 22px; letter-spacing: .08em; border: 3px double currentColor; }
+.archive-document-wanted.archive-document-style-classic-wanted { --d-paper: #f1e6c8; --d-ink: #2b2013; --d-head: Georgia, serif; border: 6px double #6a4a22; }
+.archive-document-wanted.archive-document-style-classic-wanted h2 { font-size: 54px; letter-spacing: .08em; }
+.archive-document-wanted.archive-document-style-police { --d-paper: #f4f5f6; --d-ink: #111; --d-font: Arial, Helvetica, sans-serif; --d-head: Arial, Helvetica, sans-serif; border: 0; border-top: 16px solid #14213d; }
+.archive-document-wanted.archive-document-style-police h2 { font-size: 38px; letter-spacing: .02em; color: #14213d; text-align: left; }
+.archive-document-wanted.archive-document-style-police .archive-wanted-photo { filter: grayscale(1) contrast(1.2); border-radius: 0; }
+.archive-document-wanted.archive-document-style-police .archive-wanted-reward { border: 0; background: #14213d; color: #fff; }
+.archive-document-wanted.archive-document-style-frontier { --d-paper: #dcc08a; --d-ink: #3a2411; --d-font: Rockwell, 'Rockwell Extra Bold', 'Courier New', serif; --d-head: Rockwell, 'Rockwell Extra Bold', Georgia, serif; background: radial-gradient(ellipse at center, #e8d0a0, #c9a566); border: 5px double #5a3a1a; box-shadow: inset 0 0 70px #7a4a1a77, 0 14px 36px #0005; }
+.archive-document-wanted.archive-document-style-frontier h2 { font-size: 68px; font-weight: 900; letter-spacing: .12em; text-shadow: 2px 2px 0 #fff4; }
+.archive-document-wanted.archive-document-style-frontier .archive-wanted-photo { filter: sepia(.9) contrast(1.1); border: 6px double #3a2411; }
+.archive-document-wanted.archive-document-style-frontier .archive-wanted-reward { font-size: 30px; }
+.archive-document-wanted.archive-document-style-cyber { --d-paper: #0a0f1a; --d-ink: #ffd6f2; --d-muted: #ff7ad9; --d-line: #ff3fb6; --d-font: 'Courier New', monospace; --d-title: #ff3fb6; border: 1px solid #ff3fb6; border-radius: 0; box-shadow: 0 0 28px #ff3fb633, inset 0 0 28px #ff3fb61a; }
+.archive-document-wanted.archive-document-style-cyber h2 { text-shadow: 0 0 10px #ff3fb6; letter-spacing: .2em; }
+
+/* ===== СВОБОДНЫЙ ДОКУМЕНТ ===== */
+.archive-document-custom.archive-document-style-minimal { --d-paper: #ffffff; --d-font: 'Trebuchet MS', Arial, sans-serif; }
+.archive-document-custom.archive-document-style-parchment { --d-paper: #ecdcb3; --d-ink: #3a2a16; background: radial-gradient(ellipse at center, #f2e4c0, #d9bd86); box-shadow: inset 0 0 60px #8a5a1f55, 0 14px 36px #0004; }
+.archive-document-custom.archive-document-style-cyber { --d-paper: #0b1220; --d-ink: #dbe9ff; --d-muted: #7aa0ff; --d-line: #5b8cff; --d-font: 'Courier New', monospace; border: 1px solid #5b8cff; border-radius: 0; box-shadow: 0 0 24px #5b8cff33; }
+
+@media (max-width: 600px) {
+  .archive-document-wanted.archive-document-style-frontier h2 { font-size: 40px; }
+  .archive-document-wanted.archive-document-style-classic-wanted h2 { font-size: 36px; }
+  .archive-document-newspaper.archive-document-style-tabloid h2 { font-size: 30px; }
+}
+
+/* Детали декора подстраиваются под цвет текста документа и не наезжают на подвал */
+.archive-doc-barcode, .archive-doc-serial { color: var(--d-ink, #1b1b1b); }
+.archive-doc-barcode b { background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 12px, currentColor 12px 13px, transparent 13px 16px); }
+.archive-document-sheet .archive-doc-barcode { bottom: 6.5%; }
+.archive-document-identity .archive-doc-barcode { left: auto; right: 24px; bottom: 30px; transform: scale(.7); transform-origin: right bottom; }
+.archive-document-identity .archive-doc-serial { top: 4px; right: 24px; font-size: 8px; }
+.archive-document-identity.archive-document-style-agency-id::after { display: none; }
+.archive-document-sheet .archive-doc-serial { top: auto; right: auto; left: 7%; bottom: 11.5%; }
+.archive-document-identity .archive-doc-serial { top: 4px; right: 24px; left: auto; bottom: auto; }
+.archive-document-letter.archive-document-style-telegram { min-height: 460px; }
+.archive-document-letter.archive-document-style-personal { --d-font: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive; }
+.archive-document-sheet .archive-doc-body, .archive-document-sheet .archive-doc-small-note, .archive-document-sheet .archive-news-body, .archive-document-sheet .archive-news-facts { color: var(--d-ink, #3e3b32); }
+.archive-document-sheet .archive-doc-signature, .archive-document-sheet .archive-doc-custom-footer, .archive-document-sheet .archive-doc-file-footer, .archive-document-sheet .archive-news-footer, .archive-document-sheet .archive-news-subtitle, .archive-document-sheet .archive-doc-custom-person { color: var(--d-muted, #716a59); }
